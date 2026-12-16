@@ -46,71 +46,86 @@ footer{text-align:center;color:var(--mu);font-size:12px;padding:20px}
 #include <stdlib.h>
 #include <string.h>
 struct Book {
-  int id;
-  char title[30], author[30], status[10];
-  float price;
+ int id;
+ char title[30], author[30], status[10];
+ float price;
 };
 struct Book *b;
 int n;
+void clearInput() {
+ int c;
+ while((c=getchar())!='\n' && c!=EOF);
+}
 void create() {
-  printf("Enter N: ");
-  scanf("%d",&n);
-  b=malloc(n*sizeof(struct Book));
-  for(int i=0;i<n;i++) {
-    printf("Enter ID Title Author Price: ");
-    scanf("%d %s %s %f",&b[i].id,b[i].title,
-    b[i].author,&b[i].price);
-    strcpy(b[i].status,"Available");
-  }
+ printf("Enter N: ");
+ int count;
+ if(scanf("%d",&count)!=1 || count<=0) {
+  clearInput(); puts("Invalid number"); return;
+ }
+ struct Book *temp=malloc(count*sizeof(struct Book));
+ if(!temp) return;
+ free(b); b=temp; n=0;
+ for(int i=0;i<count;i++) {
+ printf("Enter ID Title Author Price: ");
+ if(scanf("%d %29s %29s %f",&b[i].id,b[i].title,
+ b[i].author,&b[i].price)!=4) {
+  clearInput(); puts("Invalid book details"); return;
+ }
+ n++;
+ strcpy(b[i].status,"Available");
+ }
 }
 void display() {
-  for(int i=0;i<n;i++)
-    if(!strcmp(b[i].status,"Available"))
-      printf("%d %s %s %.2f %s\n",b[i].id,b[i].title,
-      b[i].author,b[i].price,b[i].status);
+ for(int i=0;i<n;i++)
+ if(!strcmp(b[i].status,"Available"))
+ printf("%d %s %s %.2f %s\n",b[i].id,b[i].title,
+ b[i].author,b[i].price,b[i].status);
 }
 void search() {
-  int id;
-  printf("Enter ID: "); scanf("%d",&id);
-  for(int i=0;i<n;i++)
-    if(b[i].id==id)
-      printf("%d %s %s %.2f %s\n",b[i].id,b[i].title,
-      b[i].author,b[i].price,b[i].status);
+ int id;
+ printf("Enter ID: "); if(scanf("%d",&id)!=1) { clearInput(); puts("Invalid ID"); return; }
+ for(int i=0;i<n;i++)
+ if(b[i].id==id)
+ printf("%d %s %s %.2f %s\n",b[i].id,b[i].title,
+ b[i].author,b[i].price,b[i].status);
 }
 void issueBook() {
-  int id;
-  printf("Enter ID: "); scanf("%d",&id);
-  for(int i=0;i<n;i++)
-    if(b[i].id==id) {
-      if(!strcmp(b[i].status,"Available"))
-        strcpy(b[i].status,"Issued"),printf("Book Issued\n");
-      else printf("Already Issued\n");
-    }
+ int id;
+ printf("Enter ID: "); if(scanf("%d",&id)!=1) { clearInput(); puts("Invalid ID"); return; }
+ for(int i=0;i<n;i++)
+ if(b[i].id==id) {
+ if(!strcmp(b[i].status,"Available"))
+ strcpy(b[i].status,"Issued"),printf("Book Issued\n");
+ else printf("Already Issued\n");
+ }
 }
 void returnBook() {
-  int id;
-  printf("Enter ID: "); scanf("%d",&id);
-  for(int i=0;i<n;i++)
-    if(b[i].id==id) {
-      strcpy(b[i].status,"Available");
-      printf("Book Returned\n");
-    }
+ int id;
+ printf("Enter ID: "); if(scanf("%d",&id)!=1) { clearInput(); puts("Invalid ID"); return; }
+ for(int i=0;i<n;i++)
+ if(b[i].id==id) {
+ strcpy(b[i].status,"Available");
+ printf("Book Returned\n");
+ }
 }
 int main() {
-  int ch;
-  do {
-    printf("\n1.Add 2.Display 3.Search 4.Issue 5.Return 6.Exit\n");
-    printf("Choice: "); scanf("%d",&ch);
-    switch(ch) {
-      case 1:create(); break;
-      case 2:display(); break;
-      case 3:search(); break;
-      case 4:issueBook(); break;
-      case 5:returnBook(); break;
-    }
-  } while(ch!=6);
-  free(b);
-  return 0;
+ int ch;
+ do {
+ printf("\n1.Add 2.Display 3.Search 4.Issue 5.Return 6.Exit\n");
+ printf("Choice: ");
+ int result=scanf("%d",&ch);
+ if(result==EOF) break;
+ if(result!=1) { clearInput(); puts("Invalid choice"); ch=0; continue; }
+ switch(ch) {
+ case 1:create(); break;
+ case 2:display(); break;
+ case 3:search(); break;
+ case 4:issueBook(); break;
+ case 5:returnBook(); break;
+ }
+ } while(ch!=6);
+ free(b);
+ return 0;
 }
 </script>
 
