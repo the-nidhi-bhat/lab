@@ -26,8 +26,8 @@ h2{font:600 12px ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform
 .card{background:var(--pn);border:1px solid var(--bd);border-radius:10px;margin-bottom:18px;overflow:hidden}
 .ch{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--bd)}
 .ch div{flex:1;min-width:0}.ch strong{display:block}.ch small{color:var(--mu);font-family:ui-monospace,Menlo,monospace;font-size:12px}
-.ch button{background:var(--ac);color:#fff;border-color:var(--ac)}.ch button:hover{color:#fff;opacity:.9}
-pre{margin:0;padding:14px;overflow-x:auto;background:var(--cb);font:13px/1.55 ui-monospace,Menlo,Consolas,monospace;max-height:560px;tab-size:2}
+.ch button.cp{background:var(--ac);color:#fff;border-color:var(--ac);padding:10px 22px;font-weight:600;font-size:16px}.ch button.cp:hover{color:#fff;opacity:.9}.ch button.v{color:var(--mu)}.card.open pre{display:block}.ch strong{font-size:16px}
+pre{margin:0;padding:14px;overflow-x:auto;background:var(--cb);font:13px/1.55 ui-monospace,Menlo,Consolas,monospace;max-height:560px;tab-size:2;display:none}
 .k{color:var(--k);font-style:normal}.s{color:var(--s);font-style:normal}.c{color:var(--c);font-style:normal}.p{color:var(--p);font-style:normal}.n{color:var(--n);font-style:normal}
 #none{display:none;text-align:center;color:var(--mu);padding:40px}
 footer{text-align:center;color:var(--mu);font-size:12px;padding:20px}
@@ -39,7 +39,7 @@ footer{text-align:center;color:var(--mu);font-size:12px;padding:20px}
 <nav id="nav"></nav>
 </header>
 <main id="main"><div id="none">No programs match your search.</div></main>
-<footer>Data Structures Lab · Part A &amp; Part B · Click Copy, paste into your editor, compile with gcc.</footer>
+<footer>Data Structures Lab · Part A &amp; Part B · Tap Copy on any program, paste into your editor, compile with gcc.</footer>
 
 <script type="text/plain" class="src" data-id="a1" data-part="A" data-n="1" data-t="Library Book Management">
 #include <stdio.h>
@@ -728,8 +728,8 @@ document.querySelectorAll('script.src').forEach(function(el){
 var d=el.dataset,code=el.textContent.replace(/^\n/,'').replace(/\s+$/,'')+'\n',part=d.part;
 if(part!==lastPart){var h=document.createElement('h2');h.textContent='Part '+part;main.insertBefore(h,none);lastPart=part}
 var c=document.createElement('section');c.className='card';c.id=d.id;
-c.innerHTML='<div class="ch"><div><strong>Program '+d.n+': '+esc(d.t)+'</strong><small>Part '+part+' · '+code.split('\n').length+' lines · C</small></div><button>Copy</button></div><pre><code>'+hl(code)+'</code></pre>';
-var b=c.querySelector('button');
+c.innerHTML='<div class="ch"><div><strong>Part '+part+' · Program '+d.n+'</strong><small>'+esc(d.t)+' · '+code.split('\n').length+' lines</small></div><button class="v">View</button><button class="cp">Copy</button></div><pre><code>'+hl(code)+'</code></pre>';
+var b=c.querySelector('.cp'),v=c.querySelector('.v');v.onclick=function(){var o=c.classList.toggle('open');v.textContent=o?'Hide':'View'};
 b.onclick=function(){copy(code);b.textContent='Copied ✓';setTimeout(function(){b.textContent='Copy'},1600)};
 c._s=(d.t+' '+code).toLowerCase();
 main.insertBefore(c,none);cards.push(c);
